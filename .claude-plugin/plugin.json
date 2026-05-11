@@ -1,0 +1,25 @@
+{
+  "name": "dsl",
+  "version": "0.1.0",
+  "description": "Domain-Shared Lexicon — give Claude the vocabulary you and your team already speak. Auto-loads per-project glossaries and matches global lexicons by domain signals so off-domain projects stay clean.",
+  "author": {
+    "name": "Vlad Bordei",
+    "email": "bordeivlad@gmail.com",
+    "url": "https://github.com/p-vbordei"
+  },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/p-vbordei/dsl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/p-vbordei/dsl.git"
+  },
+  "keywords": [
+    "claude-code",
+    "skill",
+    "glossary",
+    "domain-driven-design",
+    "ubiquitous-language",
+    "terminology",
+    "lexicon"
+  ]
+}
