@@ -1,52 +1,79 @@
-# DSL — Domain-Shared Lexicon
+<p align="center">
+  <img src="docs/hero.svg" alt="dsl — Domain-Shared Lexicon: the words you and the AI already share, written down once and loaded every session" width="900">
+</p>
 
-> A Claude Code skill that gives the AI the vocabulary you and your team already speak.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4d8759" alt="Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-skill-37708f" alt="Claude Code skill">
+  <img src="https://img.shields.io/badge/scope-vocabulary%20only-bf7d2a" alt="Vocabulary only">
+  <a href="https://github.com/p-vbordei/cubemap"><img src="https://img.shields.io/badge/companion-cubemap-6a5a8c" alt="companion: cubemap"></a>
+</p>
 
-When you say *"the heat tapped late"* and Claude hears it as a temperature reading instead of a furnace operation, the conversation is already broken. DSL is one focused skill that builds and maintains a **shared glossary** of domain terms, then loads it into Claude's context — per project, and optionally per domain across all your projects.
+<p align="center"><i>A Claude Code skill that gives the AI the vocabulary you and your team<br>already speak — and keeps it from quietly meaning something else.</i></p>
 
-It does **one** thing well. It does not build PRDs, write ADRs, do design reviews, refactor your code, or run grilling sessions about plans. There are good skills for those — this isn't trying to be one.
+---
 
-## What you get
+## Why this exists
 
-- A `dsl` skill that runs in three modes:
-  - **On demand** — `/dsl-init`, `/dsl-update`, `/dsl-ingest`
-  - **Proactive** — Claude flags ambiguity mid-conversation in one short line, never derails
-  - **Auto at session start** — loads `./LEXICON.md` if present; matches global domains against the current project and loads only the matching ones
-- A `LEXICON.md` file format: `Term | Definition | Aliases to avoid` tables, flagged ambiguities, an example dialogue
-- Two scopes:
-  - **Project** — `./LEXICON.md` applies to one repo
-  - **Global** — `~/.claude/LEXICON.md` holds your recurring domains, each tagged with `Applies when:` signals so a recipe side project doesn't inherit your day-job metallurgy vocabulary
+A conversation rarely breaks on a hard word. It breaks on an easy one that means two different things.
 
-**Safety note:** every flow ends in a confirmation before any file is written. `/dsl-init` never silently creates `LEXICON.md` or `CLAUDE.md` — you always see the proposed content first.
+You say *"the heat tapped late"* and you mean a furnace batch was drained behind schedule. The AI hears a temperature reading that arrived late. Nobody corrects it, because nobody noticed — and three turns later the furnace logic is wearing the shape of a charting library. The drift compounds: code uses one name, comments another, you a third, the AI a fourth.
 
-## How matching works (read this before installing)
+`dsl` does one thing about that. It builds and maintains a **shared glossary** — `Term · Definition · Aliases to avoid` — and loads it into the AI's context so the two of you mean the same thing every time. It does **not** write PRDs, draft ADRs, run design reviews, refactor your code, or grill your plans. There are good skills for those; this isn't trying to be one.
 
-The skill has two concepts the rest of the README and templates rely on:
+<p align="center">
+  <img src="docs/align.svg" alt="The same sentence splits into two meanings without a lexicon — what the user means versus what the AI hears — and collapses into one shared meaning with LEXICON.md" width="900">
+</p>
 
-**`Applies when:`** — each domain section in your global lexicon declares a small set of signals (deps you use, README keywords, file/dir patterns) that tell Claude when this vocabulary is relevant. Think of it as a predicate: *"if the current project looks like this, this domain applies."*
+## The idea in one minute
 
-**Strong vs weak signals.** Claude only loads a global domain on a **strong signal** — named library deps that match (e.g., `pyfoundry` in your `pyproject.toml`), or two or more keyword hits in the README, or an explicit `domain: <name>` line in the project. A single matching filename is a **weak signal** and is ignored on its own. False positives (loading smelting vocabulary into a recipe app) are worse than false negatives.
+- **One source of truth for meaning.** A `LEXICON.md` of `Term | Definition | Aliases to avoid` tables, the relationships between terms, the ambiguities you've already tripped on, and one example dialogue that shows the words used precisely.
+- **It loads itself.** Wired into `CLAUDE.md` once, the lexicon enters context at the start of every session in that repo — including the fresh session you'll open three weeks from now.
+- **It stays in its lane.** Vocabulary only. The moment a definition starts describing *how a feature works*, it's drifted out of scope and belongs elsewhere.
+- **Every write is confirmed.** No flow ever creates or edits `LEXICON.md` or `CLAUDE.md` silently — you see the proposed content first, always.
 
-**Project lexicons always apply** — if `./LEXICON.md` exists, every term in it is in scope for this repo. Conflicts with global definitions resolve in the project's favour.
+## Three ways it runs
+
+<p align="center">
+  <img src="docs/modes.svg" alt="Three ways the skill runs: on demand via commands, proactively flagging ambiguity in one line, and automatically loading at session start" width="900">
+</p>
+
+- **On demand** — you run `/dsl-init`, `/dsl-update`, or `/dsl-ingest` and the skill walks the flow (interview, ingest, or scan).
+- **Proactive** — mid-task, the AI notices one word being used in two senses (or a domain term it genuinely can't define), raises it in a single line, and drops it if you don't bite. It never derails what you're doing.
+- **At session start** — it reads `./LEXICON.md` if present, matches your global domains against the current project, and loads only the ones that fit.
+
+## Two scopes, one matching guarantee
+
+A **project** lexicon (`./LEXICON.md`) applies to one repo, unconditionally. A **global** lexicon (`~/.claude/LEXICON.md`) holds the domains you work in across all your projects — and here's the part that matters: it is **not** one big bag dumped into every session. It's a stack of per-domain sections, each declaring `Applies when:` signals, and the AI loads only the domains the current project actually matches.
+
+<p align="center">
+  <img src="docs/scopes.svg" alt="The project lexicon always applies; global domains load only on a strong signal — matching deps or two-plus README keywords — never on a lone filename" width="900">
+</p>
+
+**Strong signals load a domain. Weak ones don't.** A named dependency that matches (e.g. `pyfoundry` in your `pyproject.toml`), two or more keyword hits in the README, or an explicit `domain: <name>` line in the project — those load the domain. A single matching filename is a **weak signal** and is ignored on its own. Loading smelting vocabulary into a recipe side project is worse than loading nothing, so when in doubt the skill loads nothing. You can always force-attach a domain with `/dsl-init`.
+
+**Project always wins.** If a term is defined in both the project and a matching global domain, the project definition takes precedence — and the AI says so, once.
 
 ## Why another glossary skill?
 
-Several similar skills exist (`grill-me`, `grill-with-docs`, the original DDD `ubiquitous-language`). They informed this one. The differences:
+Several similar skills exist — `grill-me`, `grill-with-docs`, the original DDD `ubiquitous-language`. They informed this one. The differences:
 
-| | DSL | grill-me | grill-with-docs | ubiquitous-language (deprecated) |
+| | **dsl** | grill-me | grill-with-docs | ubiquitous-language *(deprecated)* |
 |---|---|---|---|---|
 | Scope discipline | Vocabulary only | Plan/design grilling | Glossary + ADRs | Glossary only |
-| Global lexicon, multi-domain | ✅ with `Applies when:` matching | — | — | — |
-| Off-domain protection | ✅ silence on side projects | — | — | — |
+| Global, multi-domain | ✅ with `Applies when:` matching | — | — | — |
+| Off-domain protection | ✅ silent on side projects | — | — | — |
 | Auto-load via CLAUDE.md | ✅ project `@import`, global `Read`+filter | — | — | — |
 | User-provided source material | ✅ files, URLs, paste | — | — | — |
 | Proactive ambiguity catch | ✅ non-derailing | — | partial | — |
 
-If you want a plan-stress-test session, use `grill-me`. If you want a full domain model with architecture decisions, use Matt Pocock's `grill-with-docs`. If you just want Claude and you to mean the same thing when you say `Heat`, `Order`, or `Cluster` — that's this.
+Want a plan-stress-test session? Use `grill-me`. Want a full domain model with architecture decisions? Use Matt Pocock's `grill-with-docs`. Just want the AI and you to mean the same thing when you say `Heat`, `Order`, or `Cluster`? That's this.
+
+> **Pairs with [`cubemap`](https://github.com/p-vbordei/cubemap)** — a companion skill for mapping a business from boardroom to code. `cubemap` discovers the client's vocabulary as it maps; `dsl` stores and reloads it. Use the two together.
 
 ## Install
 
-This repo ships skill and command files. Installation is a copy step + a one-time `CLAUDE.md` edit.
+This repo ships skill and command files. Installation is a copy step plus a one-time `CLAUDE.md` edit.
 
 ### 1. Clone the source
 
@@ -58,7 +85,7 @@ git clone https://github.com/p-vbordei/dsl.git ~/src/dsl
 
 ```bash
 mkdir -p ~/.claude/skills/dsl ~/.claude/commands
-cp ~/src/dsl/skills/dsl/SKILL.md ~/.claude/skills/dsl/SKILL.md
+cp ~/src/dsl/skills/dsl/SKILL.md   ~/.claude/skills/dsl/SKILL.md
 cp ~/src/dsl/commands/dsl-init.md   ~/.claude/commands/dsl-init.md
 cp ~/src/dsl/commands/dsl-update.md ~/.claude/commands/dsl-update.md
 cp ~/src/dsl/commands/dsl-ingest.md ~/.claude/commands/dsl-ingest.md
@@ -70,11 +97,11 @@ For a **per-project** lexicon, append the snippet from [`templates/claude-md-sni
 
 For a **global** lexicon, append the snippet from [`templates/claude-md-snippet-global.md`](templates/claude-md-snippet-global.md) to `~/.claude/CLAUDE.md`. (Same — strip the HTML comment.)
 
-You don't have to do step 3 by hand — running `/dsl-init` will offer to do it for you and show you the snippet before writing.
+You don't have to do step 3 by hand — running `/dsl-init` offers to do it for you and shows you the snippet before writing.
 
 ### 4. Restart Claude Code
 
-New skills and commands are picked up on the next session. Start a new session in any repo and run `/dsl-init`.
+New skills and commands are picked up on the next session. Start a fresh session in any repo and run `/dsl-init`.
 
 > First time installing a Claude Code skill? Skills live in `~/.claude/skills/<name>/SKILL.md` and are auto-discovered. Slash commands live in `~/.claude/commands/<name>.md`. No registration needed beyond placing the files.
 
@@ -99,7 +126,7 @@ You:    proceed
 Claude: Wrote ./LEXICON.md: 6 terms in 1 domain. CLAUDE.md updated.
 ```
 
-From this point forward, Claude reads the lexicon at every session start in this repo and uses your terms instead of inventing its own.
+From here on, the AI reads the lexicon at every session start in this repo and uses your terms instead of inventing its own.
 
 ## The lexicon format
 

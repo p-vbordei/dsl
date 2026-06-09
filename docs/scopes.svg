@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 432" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Two scopes. The project lexicon always applies to its repo. The global lexicon is a stack of per-domain sections, each loaded only when the current project gives a strong signal — matching deps or two-plus README keywords — never on a lone filename.">
+  <rect width="1040" height="432" rx="18" fill="#faf8f3"/>
+  <rect x="0.75" y="0.75" width="1038.5" height="430.5" rx="17" fill="none" stroke="#e6e2d8" stroke-width="1.5"/>
+
+  <text x="44" y="48" font-family="Georgia, Palatino, serif" font-size="27" font-weight="700" fill="#2a2722">Two scopes, one matching guarantee</text>
+  <text x="44" y="73" font-size="14" fill="#6f6d64">Your project lexicon always applies. A global domain loads only when this project actually looks like it.</text>
+
+  <!-- ===== Project card (always on) ===== -->
+  <rect x="44" y="100" width="296" height="300" rx="14" fill="#e3f0e5" stroke="#cfe6d4"/>
+  <text x="68" y="134" font-size="11" font-weight="700" letter-spacing="1.6" fill="#4d8759">PROJECT</text>
+  <text x="68" y="166" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#2a2722">./LEXICON.md</text>
+
+  <text x="68" y="208" font-size="13.5" fill="#3f5f48">Every term applies to this repo,</text>
+  <text x="68" y="227" font-size="13.5" fill="#3f5f48">unconditionally — pulled in via an</text>
+  <text x="68" y="246" font-size="13.5" fill="#3f5f48"><tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5">@import</tspan> in your CLAUDE.md.</text>
+
+  <text x="68" y="284" font-size="13.5" fill="#3f5f48">On any clash with a global</text>
+  <text x="68" y="303" font-size="13.5" fill="#3f5f48">definition, the project wins.</text>
+
+  <!-- always-on badge -->
+  <rect x="68" y="338" width="148" height="34" rx="17" fill="#4d8759"/>
+  <circle cx="90" cy="355" r="9" fill="#fff"/><path d="M86 355 l3 3.5 l5 -7" fill="none" stroke="#4d8759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="106" y="360" font-size="12.5" font-weight="700" fill="#fff">always in scope</text>
+
+  <!-- ===== Global card (matched at session start) ===== -->
+  <rect x="364" y="100" width="632" height="300" rx="14" fill="#fff" stroke="#e6e2d8"/>
+  <text x="388" y="134" font-size="11" font-weight="700" letter-spacing="1.6" fill="#6a5a8c">GLOBAL · <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="400" letter-spacing="0" font-size="12">~/.claude/LEXICON.md</tspan></text>
+  <text x="388" y="156" font-size="12.5" fill="#a6a399">A stack of per-domain sections, each checked against THIS project when the session opens.</text>
+
+  <!-- row 1: Smelting — strong → loaded -->
+  <rect x="388" y="172" width="584" height="60" rx="10" fill="#e3f0e5" stroke="#cfe6d4"/>
+  <text x="408" y="198" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#2a2722">Smelting</text>
+  <text x="408" y="219" font-size="12" fill="#6f6d64"><tspan font-style="italic">Applies when:</tspan> deps include <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">pyfoundry</tspan> · README says Heat, Tap</text>
+  <rect x="800" y="188" width="156" height="28" rx="14" fill="#4d8759"/>
+  <circle cx="819" cy="202" r="7.5" fill="#fff"/><path d="M815.5 202 l2.5 3 l4.5 -6" fill="none" stroke="#4d8759" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="833" y="206" font-size="11.5" font-weight="700" fill="#fff">STRONG · loaded</text>
+
+  <!-- row 2: Fintech — weak → ignored -->
+  <rect x="388" y="244" width="584" height="60" rx="10" fill="#faf8f3" stroke="#eee9df"/>
+  <text x="408" y="270" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#6f6d64">Fintech</text>
+  <text x="408" y="291" font-size="12" fill="#a6a399">one file named <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">ledger.ts</tspan> — and nothing else</text>
+  <rect x="800" y="260" width="156" height="28" rx="14" fill="#f6e3dd" stroke="#e3b3a6"/>
+  <path d="M814 268 l8 8 M822 268 l-8 8" stroke="#b14d3b" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="833" y="278" font-size="11.5" font-weight="700" fill="#b14d3b">WEAK · ignored</text>
+
+  <!-- row 3: Recipes — no signal → silent -->
+  <rect x="388" y="316" width="584" height="60" rx="10" fill="#faf8f3" stroke="#eee9df"/>
+  <text x="408" y="342" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#6f6d64">Recipes</text>
+  <text x="408" y="363" font-size="12" fill="#a6a399">nothing in this project matches</text>
+  <rect x="800" y="332" width="156" height="28" rx="14" fill="#f1efe9"/>
+  <text x="878" y="350" font-size="11.5" font-weight="700" fill="#a6a399" text-anchor="middle">no signal · silent</text>
+</svg>

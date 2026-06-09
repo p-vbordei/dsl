@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" font-family="Georgia, 'Iowan Old Style', Palatino, serif" role="img" aria-label="dsl — Domain-Shared Lexicon: the vocabulary you and the AI already speak, written down once and loaded every session.">
+  <rect width="1200" height="440" rx="20" fill="#faf8f3"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="19" fill="none" stroke="#e6e2d8" stroke-width="1.5"/>
+
+  <!-- kicker -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="72" y="74" width="26" height="2" fill="#4d8759"/>
+    <text x="108" y="80" font-size="14" letter-spacing="3" fill="#4d8759" font-weight="700">A CLAUDE CODE SKILL · ONE SHARED VOCABULARY</text>
+  </g>
+
+  <!-- title -->
+  <text x="70" y="208" font-size="116" font-weight="700" fill="#2a2722" letter-spacing="-2">dsl</text>
+
+  <!-- tagline -->
+  <text x="74" y="262" font-size="29" fill="#2a2722">The words you and the AI already share —</text>
+  <text x="74" y="300" font-size="29" fill="#6f6d64">written down once, loaded every session.</text>
+
+  <!-- footer chips -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#6f6d64">
+    <rect x="74" y="346" width="148" height="30" rx="15" fill="#fff" stroke="#e6e2d8"/>
+    <text x="92" y="365">vocabulary only</text>
+    <rect x="232" y="346" width="160" height="30" rx="15" fill="#fff" stroke="#e6e2d8"/>
+    <text x="250" y="365">project + global</text>
+    <rect x="402" y="346" width="184" height="30" rx="15" fill="#fff" stroke="#e6e2d8"/>
+    <text x="420" y="365">silent off-domain</text>
+  </g>
+
+  <!-- motif: one term card both a human and the AI point at -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" transform="translate(792,64)">
+    <!-- LEXICON.md card -->
+    <rect x="60" y="36" width="296" height="240" rx="14" fill="#fff" stroke="#e6e2d8" stroke-width="1.5"/>
+    <text x="84" y="72" font-size="11.5" font-weight="700" letter-spacing="1.5" fill="#a6a399">LEXICON.md</text>
+    <line x1="84" y1="84" x2="332" y2="84" stroke="#efece4"/>
+
+    <!-- row: Heat -->
+    <rect x="84" y="98" width="248" height="46" rx="9" fill="#e3f0e5" stroke="#cfe6d4"/>
+    <text x="100" y="120" font-size="16" font-weight="700" fill="#2a2722" font-family="Georgia, serif">Heat</text>
+    <text x="100" y="137" font-size="11.5" fill="#4d8759">one furnace batch · not “temperature”</text>
+
+    <!-- row: Tap -->
+    <rect x="84" y="152" width="248" height="46" rx="9" fill="#e3f0e5" stroke="#cfe6d4"/>
+    <text x="100" y="174" font-size="16" font-weight="700" fill="#2a2722" font-family="Georgia, serif">Tap</text>
+    <text x="100" y="191" font-size="11.5" fill="#4d8759">drain a Heat · not “a faucet”</text>
+
+    <!-- row: Charge -->
+    <rect x="84" y="206" width="248" height="46" rx="9" fill="#e3f0e5" stroke="#cfe6d4"/>
+    <text x="100" y="228" font-size="16" font-weight="700" fill="#2a2722" font-family="Georgia, serif">Charge</text>
+    <text x="100" y="245" font-size="11.5" fill="#4d8759">raw material loaded in · not “a fee”</text>
+
+    <!-- you (human) avatar, top-left, connecting in -->
+    <g transform="translate(2,18)">
+      <circle cx="22" cy="22" r="18" fill="#e2eef3" stroke="#37708f" stroke-width="1.5"/>
+      <circle cx="22" cy="16" r="5.5" fill="#37708f"/><path d="M8 38 q14 -15 28 0" fill="#37708f"/>
+      <text x="22" y="62" font-size="11" font-weight="700" fill="#37708f" text-anchor="middle">you</text>
+      <path d="M40 30 q26 18 30 86" fill="none" stroke="#37708f" stroke-width="1.4" stroke-dasharray="2 4"/>
+    </g>
+
+    <!-- AI avatar, bottom-left, connecting in -->
+    <g transform="translate(2,206)">
+      <circle cx="22" cy="22" r="18" fill="#ece6f4" stroke="#6a5a8c" stroke-width="1.5"/>
+      <rect x="14" y="14" width="16" height="16" rx="4" fill="none" stroke="#6a5a8c" stroke-width="1.6"/><circle cx="19" cy="22" r="1.8" fill="#6a5a8c"/><circle cx="25" cy="22" r="1.8" fill="#6a5a8c"/>
+      <text x="22" y="62" font-size="11" font-weight="700" fill="#6a5a8c" text-anchor="middle">AI</text>
+      <path d="M40 14 q26 -18 30 -86" fill="none" stroke="#6a5a8c" stroke-width="1.4" stroke-dasharray="2 4"/>
+    </g>
+
+    <!-- agreement check where the lines meet the card -->
+    <circle cx="60" cy="174" r="11" fill="#4d8759"/>
+    <path d="M55 174 l3.5 4 l6 -8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
