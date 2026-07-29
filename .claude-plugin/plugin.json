@@ -1,7 +1,7 @@
 {
   "name": "dsl",
   "version": "0.1.0",
-  "description": "Domain-Shared Lexicon — give Claude the vocabulary you and your team already speak. Auto-loads per-project glossaries and matches global lexicons by domain signals so off-domain projects stay clean.",
+  "description": "Domain-Shared Lexicon. Give Claude the vocabulary you and your team already speak. Auto-loads per-project glossaries and matches global lexicons by domain signals so off-domain projects stay clean.",
   "author": {
     "name": "Vlad Bordei",
     "email": "bordeivlad@gmail.com",

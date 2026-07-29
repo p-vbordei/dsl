@@ -13,10 +13,11 @@
 
 | Term | Definition | Aliases to avoid |
 |------|------------|-------------------|
-| **Heat** | A single batch of molten metal produced in one furnace cycle. | run, batch, melt |
-| **Tap** | The act of opening a furnace to drain a **Heat**. | drain, pour |
-| **Charge** | The raw material mix loaded into a furnace before a **Heat**. | feed, load |
-| **Slag** | The non-metallic byproduct that floats on top of a **Heat**. | dross (different — dross is on cold metal) |
+| **Heat** | A single quantity of molten metal produced in one furnace cycle. | melt |
+| **Tap** *(v.)* | To open a furnace and drain a **Heat**. | pour |
+| **Tap** *(n.)* | One drainage event on one furnace, producing one **Heat**. | tapping |
+| **Charge** | The raw material mix put into a furnace before a **Heat**. | feed |
+| **Slag** | The non-metallic byproduct floating on top of a **Heat**. | dross (different, dross is on cold metal) |
 
 ### Products
 
@@ -33,13 +34,14 @@
 
 ### Flagged ambiguities
 
-- `pour` was used to mean both **Tap** (intentional furnace drain) and accidental spill — keep them separate; a spill is a `breakout`.
+- `pour` was used to mean both **Tap** *(v.)* (intentional furnace drain) and accidental spill. Keep them separate: a spill is a `breakout`.
+- `run`, `batch`, and `load` all get used for **Heat** or **Charge** in conversation. They are *not* in the alias column on purpose: they are common English and would fire on every unrelated use of the word. Correct them in review, not with the linter.
 
 ### Example dialogue
 
 > **User:** What's the carbon target on the next **Heat**?
 >
-> **Domain expert:** We're aiming low — under 0.15% — so the **Charge** is going to be heavy on scrap with minimal coke. Watch the **Slag** chemistry during the **Tap**, that's where the carbon escapes if we overshoot.
+> **Domain expert:** We're aiming low, under 0.15%, so the **Charge** is going to be heavy on scrap with minimal coke. Watch the **Slag** chemistry during the **Tap**, that's where the carbon escapes if we overshoot.
 
 ---
 
@@ -62,4 +64,4 @@
 
 > **User:** When I duplicate a **Recipe** for a smaller batch, do the **Ingredient** quantities scale automatically?
 >
-> **Domain expert:** Yes — the scaling factor lives on the **Recipe** itself; **Ingredient**s store base quantities and render at the scaled amount.
+> **Domain expert:** Yes, the scaling factor lives on the **Recipe** itself. **Ingredient**s store base quantities and render at the scaled amount.

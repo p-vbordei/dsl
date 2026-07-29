@@ -3,7 +3,7 @@
   ./CLAUDE.md to wire up the lexicon. If ./CLAUDE.md doesn't exist, the
   `dsl` skill will create it for you with just the block.
 
-  Two forms — pick one based on lexicon size:
+  Two forms, pick one based on lexicon size:
     SMALL (≤ 80 lines):  paste the LEXICON.md contents inline under the heading.
     LARGE (> 80 lines):  use the `@./LEXICON.md` file import (default below).
 -->

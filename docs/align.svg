@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 524" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The same sentence — the heat tapped late — splits into two different meanings without a lexicon: what the user means versus what the AI defaults to. With LEXICON.md both read it the same way, and it stays that way across sessions.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 524" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="The same sentence, the heat tapped late, splits into two different meanings without a lexicon: what the user means versus what the AI defaults to. With LEXICON.md both read it the same way, and it stays that way across sessions.">
   <rect width="1040" height="524" rx="18" fill="#faf8f3"/>
   <rect x="0.75" y="0.75" width="1038.5" height="522.5" rx="17" fill="none" stroke="#e6e2d8" stroke-width="1.5"/>
 
   <!-- header -->
   <text x="44" y="52" font-family="Georgia, Palatino, serif" font-size="30" font-weight="700" fill="#2a2722">“the heat tapped late.”</text>
-  <text x="44" y="78" font-size="14.5" fill="#6f6d64">Four words. Two completely different systems — depending on who is listening.</text>
+  <text x="44" y="78" font-size="14.5" fill="#6f6d64">Four words. Two completely different systems, depending on who is listening.</text>
 
   <!-- ===== Panel A: without a lexicon ===== -->
   <rect x="44" y="100" width="952" height="188" rx="14" fill="#fff" stroke="#e6e2d8"/>
@@ -36,7 +36,7 @@
   <circle cx="746" cy="184" r="12" fill="#b14d3b"/>
   <path d="M741 179 l10 10 M751 179 l-10 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
   <text x="768" y="182" font-size="14" font-weight="700" fill="#b14d3b">silent drift</text>
-  <text x="768" y="199" font-size="11.5" fill="#a05545">two systems, one sentence —</text>
+  <text x="768" y="199" font-size="11.5" fill="#a05545">two systems, one sentence:</text>
   <text x="736" y="228" font-size="11.5" fill="#a05545">and nobody notices until furnace</text>
   <text x="736" y="244" font-size="11.5" fill="#a05545">logic lands in a charting library.</text>
 
@@ -68,6 +68,6 @@
   <rect x="784" y="416" width="192" height="44" rx="9" fill="#4d8759"/>
   <circle cx="810" cy="438" r="11" fill="#fff"/>
   <path d="M805 438 l3.5 4 l6 -8" fill="none" stroke="#4d8759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="830" y="435" font-size="12.5" font-weight="700" fill="#fff">one meaning —</text>
+  <text x="830" y="435" font-size="12.5" font-weight="700" fill="#fff">one meaning:</text>
   <text x="830" y="451" font-size="11.5" fill="#dceddf">holds across sessions</text>
 </svg>

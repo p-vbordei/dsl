@@ -9,9 +9,10 @@ Invoke the `dsl` skill and run the **ingest flow**:
 3. Extract domain-relevant noun phrases, acronyms with expansions, repeated capitalized terms, and `X is a Y` definitional patterns. Skip generic programming jargon unless it has domain-specific meaning here.
 4. Present a short candidate list with proposed one-sentence definitions drawn from the source.
 5. Let the user accept / edit / reject each (use `AskUserQuestion` where available).
-6. Merge accepted terms into the lexicon (project or global — ask once if ambiguous).
+6. Merge accepted terms into the lexicon (project or global, ask once if ambiguous).
 7. Show the user the proposed lexicon contents and confirm before writing.
-8. Rewrite the file. Confirm in one line.
+8. Rewrite the file, then run `python3 ~/.claude/skills/dsl/lexicon-lint.py --lexicon <path> --audit`. Fix every error before continuing.
+9. Confirm in one line.
 
 If the source is an existing `UBIQUITOUS_LANGUAGE.md`, `CONTEXT.md`, `GLOSSARY.md`, or similar, this is a migration: extract entries verbatim where possible, preserving definitions and aliases, then proceed normally.
 

@@ -1,5 +1,5 @@
 ---
-description: Update an existing Domain-Shared Lexicon — add new terms, fix definitions, resolve ambiguities.
+description: Update an existing Domain-Shared Lexicon. Add new terms, fix definitions, resolve ambiguities.
 ---
 
 Invoke the `dsl` skill and run the **update flow**:
@@ -10,8 +10,9 @@ Invoke the `dsl` skill and run the **update flow**:
 4. Otherwise ask the user what to add / fix / disambiguate / remove.
 5. Run a tight interview on only those items (one question at a time).
 6. Show the proposed updated lexicon contents to the user. Confirm before writing.
-7. Rewrite the file in full (let git handle history — don't litter the file with diff markers).
-8. Confirm in one line.
+7. Rewrite the file in full (let git handle history, don't litter the file with diff markers).
+8. Run `python3 ~/.claude/skills/dsl/lexicon-lint.py --lexicon <path> --audit`. Fix every error and rewrite before continuing.
+9. Confirm in one line.
 
 User-supplied context: $ARGUMENTS
 
