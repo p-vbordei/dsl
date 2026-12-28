@@ -6,7 +6,6 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-4d8759" alt="Apache-2.0"></a>
   <img src="https://img.shields.io/badge/Claude%20Code-skill-37708f" alt="Claude Code skill">
   <img src="https://img.shields.io/badge/scope-vocabulary%20only-bf7d2a" alt="Vocabulary only">
-  <a href="https://github.com/p-vbordei/cubemap"><img src="https://img.shields.io/badge/companion-cubemap-6a5a8c" alt="companion: cubemap"></a>
 </p>
 
 <p align="center"><i>A Claude Code skill that gives the AI the vocabulary you and your team<br>already speak, and keeps it from quietly meaning something else.</i></p>
@@ -72,8 +71,6 @@ Several similar skills exist: `grill-me`, `grill-with-docs`, the original DDD `u
 | Proactive ambiguity catch | ✅ non-derailing | no | partial | no |
 
 Want a plan-stress-test session? Use `grill-me`. Want a full domain model with architecture decisions? Use Matt Pocock's `grill-with-docs`. Just want the AI and you to mean the same thing when you say `Heat`, `Order`, or `Cluster`? That's this.
-
-> **Pairs with [`cubemap`](https://github.com/p-vbordei/cubemap)**, a companion skill for mapping a business from boardroom to code. `cubemap` discovers the client's vocabulary as it maps; `dsl` stores and reloads it. Use the two together.
 
 ## Install
 
